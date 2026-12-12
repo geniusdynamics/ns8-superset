@@ -16,7 +16,7 @@ repobase="${REPOBASE:-ghcr.io/geniusdynamics}"
 reponame="superset"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 
 buildah bud -f Containerfile -t "${repobase}/superset-runtime" .
 
@@ -27,7 +27,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-superset container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-superset; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-superset -v "${PWD}:/usr/src:Z" docker.io/library/node:26.13.0-slim
+    buildah from --name nodebuilder-superset -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0-slim
     buildah run nodebuilder-superset sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
